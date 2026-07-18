@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>AI収益化研究室</title>
 
   <style>
@@ -29,7 +28,7 @@
 
     header h1 {
       margin: 0;
-      font-size: clamp(25px, 5vw, 40px);
+      font-size: clamp(26px, 5vw, 40px);
     }
 
     header p {
@@ -55,9 +54,17 @@
       font-size: 23px;
     }
 
+    .guide {
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      color: #1e3a8a;
+      background: #dbeafe;
+      border-radius: 11px;
+    }
+
     textarea {
       width: 100%;
-      min-height: 190px;
+      min-height: 200px;
       padding: 14px;
       font: inherit;
       border: 1px solid #cbd5e1;
@@ -72,7 +79,7 @@
 
     .main-button {
       width: 100%;
-      min-height: 55px;
+      min-height: 58px;
       margin-top: 15px;
       padding: 13px;
       color: #fff;
@@ -90,28 +97,20 @@
     }
 
     .status {
-      min-height: 28px;
+      min-height: 29px;
       margin: 12px 0 0;
       color: #15803d;
       font-weight: 700;
       text-align: center;
     }
 
-    .guide {
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      color: #1e3a8a;
-      background: #dbeafe;
-      border-radius: 10px;
-    }
-
     .mission-group {
-      margin-top: 18px;
+      margin-top: 19px;
     }
 
     .mission-group h3 {
       margin: 0 0 9px;
-      font-size: 17px;
+      font-size: 18px;
     }
 
     .mission {
@@ -138,7 +137,7 @@
 
     .progress-background {
       height: 13px;
-      margin-top: 17px;
+      margin-top: 18px;
       overflow: hidden;
       background: #e5e7eb;
       border-radius: 999px;
@@ -208,7 +207,7 @@
       <h2>🤖 引用リプAI</h2>
 
       <div class="guide">
-        引用元ポストを貼り付けて、青いボタンを押すだけです。
+        引用元ポストを貼り付けて、「引用リプを作成する」を押すだけです。
       </div>
 
       <textarea
@@ -219,7 +218,7 @@
         type="button"
         class="main-button"
         id="createReplyButton">
-        引用リプを作成する
+        ✨ 引用リプを作成する
       </button>
 
       <p class="status" id="statusMessage"></p>
@@ -354,7 +353,8 @@
       ).length;
 
       const total = checkboxes.length;
-      const percentage = Math.round((completed / total) * 100);
+      const percentage =
+        total === 0 ? 0 : Math.round((completed / total) * 100);
 
       document.getElementById("progressBar").style.width =
         percentage + "%";
@@ -399,24 +399,46 @@
         }
 
         const prompt =
-`次のXポストに対する引用リプを1案作成してください。
+`あなたは「AI収益化研究室」の引用リプ専属編集者です。
+
+次のXポストを読み、投稿者を尊重しながら、元ポストに新しい価値を加える引用リプを1案作成してください。
 
 【引用元ポスト】
 ${postText}
 
-【作成ルール】
-・最初の一文を特に強くする
-・引用元の相手を否定しない
-・元ポストの言い換えだけで終わらせない
-・共感だけで終わらせず、新しい視点を加える
-・実体験や自分の気づきが自然に伝わる文章にする
-・ありきたりな精神論にしない
-・上から目線にしない
-・AIが作ったような不自然な言い回しを避ける
+【考え方】
+1. 元ポストが最も伝えたいことを読み取る
+2. 読者が共感する部分を一つ特定する
+3. 元ポストには書かれていない新しい視点を一つ加える
+4. 副業、継続、失敗、改善、実践の中から自然につながる視点を選ぶ
+5. 完成後に文章を自己点検し、品質が低ければ一度書き直す
+
+【文章ルール】
+・最初の一文を強くする
+・元ポストの要約や言い換えだけで終わらせない
+・「その通りです」「共感します」だけで始めない
+・共感だけで終わらず、新しい視点や気づきを加える
+・実際に副業へ取り組んでいる人の自然な温度感で書く
+・成功者のような上から目線にしない
+・経験していない実績や具体的事実を作らない
+・ありきたりな精神論や綺麗事だけで終わらせない
+・AIらしい硬い表現や不自然な言い回しを避ける
 ・同じ意味の表現を繰り返さない
-・Xの文字数制限を意識して簡潔にする
+・Xで読みやすい短い段落と改行を使う
+・140文字前後を目安にする
+・長くても220文字以内にする
 ・ハッシュタグは付けない
-・説明や前置きは書かず、完成した引用リプ本文だけを出力する`;
+
+【自己点検】
+次の5項目を内部で確認してください。
+
+・最初の一文に引きがあるか
+・元ポストの言い換えになっていないか
+・新しい視点が入っているか
+・人間味のある自然な文章か
+・Xで読みやすい長さか
+
+条件を満たさない場合は一度書き直し、最終的な引用リプ本文だけを出力してください。`;
 
         const chatWindow = window.open(
           "https://chatgpt.com/",
