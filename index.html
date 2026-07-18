@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>AI収益化研究室 Dashboard</title>
+  <title>AI収益化研究室</title>
 
   <style>
     * {
@@ -13,20 +13,16 @@
 
     body {
       margin: 0;
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        "Noto Sans JP",
-        sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Noto Sans JP", sans-serif;
       color: #1f2937;
       background: #f3f4f6;
       line-height: 1.7;
     }
 
     header {
-      padding: 34px 20px;
-      color: white;
+      padding: 32px 20px;
+      color: #fff;
       text-align: center;
       background: linear-gradient(135deg, #172554, #2563eb);
     }
@@ -37,53 +33,102 @@
     }
 
     header p {
-      margin: 8px 0 0;
+      margin: 7px 0 0;
       opacity: 0.9;
     }
 
     main {
-      width: min(100% - 28px, 920px);
-      margin: 28px auto 50px;
+      width: min(100% - 28px, 850px);
+      margin: 26px auto 50px;
     }
 
     .card {
-      padding: 24px;
+      padding: 23px;
       margin-bottom: 22px;
-      background: white;
+      background: #fff;
       border-radius: 18px;
-      box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
     h2 {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-size: 23px;
     }
 
-    h3 {
-      margin: 22px 0 10px;
-      font-size: 17px;
+    textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 14px;
+      font: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      resize: vertical;
     }
 
-    .mission-list {
-      display: grid;
-      gap: 10px;
+    textarea:focus {
+      outline: 3px solid rgba(37, 99, 235, 0.15);
+      border-color: #2563eb;
+    }
+
+    .main-button {
+      width: 100%;
+      min-height: 55px;
+      margin-top: 15px;
+      padding: 13px;
+      color: #fff;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      background: #2563eb;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .main-button:hover {
+      filter: brightness(0.94);
+    }
+
+    .status {
+      min-height: 28px;
+      margin: 12px 0 0;
+      color: #15803d;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .guide {
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      color: #1e3a8a;
+      background: #dbeafe;
+      border-radius: 10px;
+    }
+
+    .mission-group {
+      margin-top: 18px;
+    }
+
+    .mission-group h3 {
+      margin: 0 0 9px;
+      font-size: 17px;
     }
 
     .mission {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 13px;
+      padding: 12px;
+      margin-bottom: 8px;
       background: #f8fafc;
       border: 1px solid #e5e7eb;
-      border-radius: 12px;
+      border-radius: 11px;
       cursor: pointer;
     }
 
     .mission input {
       width: 20px;
       height: 20px;
-      cursor: pointer;
     }
 
     .mission.done span {
@@ -91,12 +136,9 @@
       text-decoration: line-through;
     }
 
-    .progress-area {
-      margin-top: 18px;
-    }
-
     .progress-background {
       height: 13px;
+      margin-top: 17px;
       overflow: hidden;
       background: #e5e7eb;
       border-radius: 999px;
@@ -106,99 +148,13 @@
       width: 0;
       height: 100%;
       background: #2563eb;
-      transition: width 0.25s ease;
+      transition: width 0.25s;
     }
 
     #progressText {
-      margin: 8px 0 0;
+      margin: 7px 0 0;
       font-weight: 700;
       text-align: right;
-    }
-
-    label {
-      display: block;
-      margin: 16px 0 7px;
-      font-weight: 700;
-    }
-
-    textarea,
-    input[type="text"],
-    select {
-      width: 100%;
-      padding: 13px;
-      font: inherit;
-      color: #111827;
-      background: white;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-    }
-
-    textarea {
-      min-height: 125px;
-      resize: vertical;
-    }
-
-    textarea:focus,
-    input:focus,
-    select:focus {
-      outline: 3px solid rgba(37, 99, 235, 0.15);
-      border-color: #2563eb;
-    }
-
-    .button-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-      margin-top: 17px;
-    }
-
-    button,
-    .button-link {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 48px;
-      padding: 11px 15px;
-      font: inherit;
-      font-weight: 700;
-      color: white;
-      text-align: center;
-      text-decoration: none;
-      background: #2563eb;
-      border: 0;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    button:hover,
-    .button-link:hover {
-      filter: brightness(0.94);
-    }
-
-    .secondary {
-      background: #475569;
-    }
-
-    .success {
-      background: #15803d;
-    }
-
-    .light {
-      color: #1e3a8a;
-      background: #dbeafe;
-    }
-
-    #generatedPrompt {
-      min-height: 260px;
-      background: #f8fafc;
-    }
-
-    .status {
-      min-height: 28px;
-      margin-top: 10px;
-      color: #15803d;
-      font-weight: 700;
-      text-align: center;
     }
 
     .goal-grid {
@@ -218,31 +174,22 @@
     .goal strong {
       display: block;
       color: #1d4ed8;
-      font-size: 27px;
-    }
-
-    .notice {
-      padding: 14px;
-      margin-bottom: 18px;
-      color: #713f12;
-      background: #fef3c7;
-      border-radius: 10px;
+      font-size: 25px;
     }
 
     footer {
-      padding: 25px;
+      padding: 24px;
       color: #64748b;
       text-align: center;
     }
 
     @media (max-width: 650px) {
-      .button-row,
       .goal-grid {
         grid-template-columns: 1fr;
       }
 
       .card {
-        padding: 19px;
+        padding: 18px;
       }
     }
   </style>
@@ -258,148 +205,105 @@
   <main>
 
     <section class="card">
-      <h2>📌 今日のミッション</h2>
-
-      <div class="mission-list" id="missionList">
-
-        <label class="mission">
-          <input type="checkbox" data-task="quote-reply">
-          <span>Xの朝の引用リプ</span>
-        </label>
-
-        <label class="mission">
-          <input type="checkbox" data-task="rakuten-morning">
-          <span>楽天アフィリエイト・朝</span>
-        </label>
-
-        <label class="mission">
-          <input type="checkbox" data-task="facebook-morning">
-          <span>Facebook・朝</span>
-        </label>
-
-        <label class="mission">
-          <input type="checkbox" data-task="instagram-morning">
-          <span>Instagram・X・朝</span>
-        </label>
-
-        <label class="mission">
-          <input type="checkbox" data-task="rakuten-noon">
-          <span>楽天アフィリエイト・昼</span>
-        </label>
-
-        <label class="mission">
-          <input type="checkbox" data-task="facebook-noon">
-          <span>Facebook・昼</span>
-        </label>
-
-        <label class="mission">
-          <input type="checkbox" data-task="instagram-noon">
-          <span>Instagram・X・昼</span>
-        </label>
-
-        <label class="mission">
-          <input type="checkbox" data-task="rakuten-night">
-          <span>楽天アフィリエイト・夜</span>
-        </label>
-
-        <label class="mission">
-          <input type="checkbox" data-task="facebook-night">
-          <span>Facebook・夜</span>
-        </label>
-
-        <label class="mission">
-          <input type="checkbox" data-task="instagram-night">
-          <span>Instagram・X・夜</span>
-        </label>
-
-        <label class="mission">
-          <input type="checkbox" data-task="note">
-          <span>note・21時投稿</span>
-        </label>
-
-      </div>
-
-      <div class="progress-area">
-        <div class="progress-background">
-          <div class="progress-bar" id="progressBar"></div>
-        </div>
-
-        <p id="progressText">0 / 11 完了</p>
-      </div>
-    </section>
-
-    <section class="card" id="quoteReplyAI">
       <h2>🤖 引用リプAI</h2>
 
-      <div class="notice">
-        Version 1では、引用元ポストを分析させるための専用プロンプトを自動作成します。
+      <div class="guide">
+        引用元ポストを貼り付けて、青いボタンを押すだけです。
       </div>
-
-      <label for="sourcePost">① 引用元のポスト</label>
 
       <textarea
         id="sourcePost"
-        placeholder="ここに引用元のポスト全文を貼り付けてください。"></textarea>
+        placeholder="ここに引用元ポストの文章を貼り付けてください。"></textarea>
 
-      <label for="theme">② 今回入れたいテーマ・自分の経験</label>
-
-      <input
-        id="theme"
-        type="text"
-        placeholder="例：継続、失敗、比較しない、実際に感じたこと">
-
-      <label for="tone">③ 文章の方向性</label>
-
-      <select id="tone">
-        <option value="共感を中心にした、自然で人間味のある文章">
-          共感重視
-        </option>
-
-        <option value="実体験と気づきを中心にした、説得力のある文章">
-          実体験重視
-        </option>
-
-        <option value="短く鋭い一言から始まる、印象に残る文章">
-          最初の一言重視
-        </option>
-
-        <option value="相手を尊重しながら、新しい視点を加える文章">
-          新しい視点重視
-        </option>
-      </select>
-
-      <div class="button-row">
-        <button type="button" id="searchXButton" class="secondary">
-          🔍 Xで候補を検索
-        </button>
-
-        <button type="button" id="createPromptButton">
-          ✨ AI用プロンプトを作成
-        </button>
-      </div>
-
-      <h3>④ 作成されたプロンプト</h3>
-
-      <textarea
-        id="generatedPrompt"
-        readonly
-        placeholder="「AI用プロンプトを作成」を押すと、ここに表示されます。"></textarea>
-
-      <div class="button-row">
-        <button type="button" id="copyButton" class="success">
-          📋 プロンプトをコピー
-        </button>
-
-        <a
-          class="button-link light"
-          href="https://chatgpt.com/"
-          target="_blank"
-          rel="noopener noreferrer">
-          ChatGPTを開く
-        </a>
-      </div>
+      <button
+        type="button"
+        class="main-button"
+        id="createReplyButton">
+        引用リプを作成する
+      </button>
 
       <p class="status" id="statusMessage"></p>
+    </section>
+
+    <section class="card">
+      <h2>📌 今日のミッション</h2>
+
+      <div id="missionList">
+
+        <div class="mission-group">
+          <h3>☀️ 朝</h3>
+
+          <label class="mission">
+            <input type="checkbox" data-task="quote-reply">
+            <span>Xの引用リプ</span>
+          </label>
+
+          <label class="mission">
+            <input type="checkbox" data-task="rakuten-morning">
+            <span>楽天アフィリエイト</span>
+          </label>
+
+          <label class="mission">
+            <input type="checkbox" data-task="facebook-morning">
+            <span>Facebook</span>
+          </label>
+
+          <label class="mission">
+            <input type="checkbox" data-task="instagram-morning">
+            <span>Instagram・X</span>
+          </label>
+        </div>
+
+        <div class="mission-group">
+          <h3>🌤️ 昼</h3>
+
+          <label class="mission">
+            <input type="checkbox" data-task="rakuten-noon">
+            <span>楽天アフィリエイト</span>
+          </label>
+
+          <label class="mission">
+            <input type="checkbox" data-task="facebook-noon">
+            <span>Facebook</span>
+          </label>
+
+          <label class="mission">
+            <input type="checkbox" data-task="instagram-noon">
+            <span>Instagram・X</span>
+          </label>
+        </div>
+
+        <div class="mission-group">
+          <h3>🌙 夜</h3>
+
+          <label class="mission">
+            <input type="checkbox" data-task="rakuten-night">
+            <span>楽天アフィリエイト</span>
+          </label>
+
+          <label class="mission">
+            <input type="checkbox" data-task="facebook-night">
+            <span>Facebook</span>
+          </label>
+
+          <label class="mission">
+            <input type="checkbox" data-task="instagram-night">
+            <span>Instagram・X</span>
+          </label>
+
+          <label class="mission">
+            <input type="checkbox" data-task="note">
+            <span>note・21時投稿</span>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="progress-background">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <p id="progressText">0 / 11 完了</p>
     </section>
 
     <section class="card">
@@ -415,7 +319,7 @@
         <div class="goal">
           <span>収益目標</span>
           <strong>月10万円以上</strong>
-          <small>数字と改善を積み上げる</small>
+          <small>分析と改善を積み上げる</small>
         </div>
       </div>
     </section>
@@ -423,7 +327,7 @@
   </main>
 
   <footer>
-    AI収益化研究室 Dashboard Version 2.0
+    AI収益化研究室 Dashboard
   </footer>
 
   <script>
@@ -438,11 +342,31 @@
       localStorage.getItem(storageKey) || "{}"
     );
 
-    checkboxes.forEach((checkbox) => {
+    function updateMissionStyle(checkbox) {
+      checkbox
+        .closest(".mission")
+        .classList.toggle("done", checkbox.checked);
+    }
+
+    function updateProgress() {
+      const completed = checkboxes.filter(
+        checkbox => checkbox.checked
+      ).length;
+
+      const total = checkboxes.length;
+      const percentage = Math.round((completed / total) * 100);
+
+      document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+      document.getElementById("progressText").textContent =
+        completed + " / " + total + " 完了";
+    }
+
+    checkboxes.forEach(checkbox => {
       const taskName = checkbox.dataset.task;
 
       checkbox.checked = Boolean(savedTasks[taskName]);
-
       updateMissionStyle(checkbox);
 
       checkbox.addEventListener("change", () => {
@@ -458,64 +382,15 @@
       });
     });
 
-    function updateMissionStyle(checkbox) {
-      checkbox
-        .closest(".mission")
-        .classList.toggle("done", checkbox.checked);
-    }
-
-    function updateProgress() {
-      const completed = checkboxes.filter(
-        (checkbox) => checkbox.checked
-      ).length;
-
-      const total = checkboxes.length;
-      const percentage = total === 0
-        ? 0
-        : Math.round((completed / total) * 100);
-
-      document.getElementById("progressBar").style.width =
-        percentage + "%";
-
-      document.getElementById("progressText").textContent =
-        completed + " / " + total + " 完了";
-    }
-
     updateProgress();
 
     const sourcePost = document.getElementById("sourcePost");
-    const theme = document.getElementById("theme");
-    const tone = document.getElementById("tone");
-    const generatedPrompt =
-      document.getElementById("generatedPrompt");
-    const statusMessage =
-      document.getElementById("statusMessage");
+    const statusMessage = document.getElementById("statusMessage");
 
     document
-      .getElementById("searchXButton")
-      .addEventListener("click", () => {
-        const keyword = theme.value.trim();
-
-        if (!keyword) {
-          statusMessage.textContent =
-            "先にテーマを入力してください。";
-          return;
-        }
-
-        const searchUrl =
-          "https://x.com/search?q=" +
-          encodeURIComponent(keyword) +
-          "&src=typed_query&f=live";
-
-        window.open(searchUrl, "_blank");
-      });
-
-    document
-      .getElementById("createPromptButton")
-      .addEventListener("click", () => {
+      .getElementById("createReplyButton")
+      .addEventListener("click", async () => {
         const postText = sourcePost.value.trim();
-        const themeText = theme.value.trim();
-        const toneText = tone.value;
 
         if (!postText) {
           statusMessage.textContent =
@@ -524,58 +399,51 @@
         }
 
         const prompt =
-`次のXポストに対する「引用リプ」を1案作成してください。
+`次のXポストに対する引用リプを1案作成してください。
 
 【引用元ポスト】
 ${postText}
 
-【今回入れたいテーマ・経験】
-${themeText || "引用元の内容に合う実体験や気づきを自然に補ってください。"}
-
-【文章の方向性】
-${toneText}
-
-【必須条件】
+【作成ルール】
+・最初の一文を特に強くする
 ・引用元の相手を否定しない
-・元ポストの言い換えだけにしない
-・自分の気づき、実体験、新しい視点のいずれかを入れる
-・AIが作ったような不自然な文章にしない
+・元ポストの言い換えだけで終わらせない
+・共感だけで終わらせず、新しい視点を加える
+・実体験や自分の気づきが自然に伝わる文章にする
+・ありきたりな精神論にしない
 ・上から目線にしない
-・ありきたりな精神論だけで終わらせない
-・同じ意味の言葉を繰り返さない
-・Xの文字数を意識して簡潔にする
-・最初の一文で続きを読みたくなる構成にする
-・ハッシュタグは不要
-・完成文だけを出力する`;
+・AIが作ったような不自然な言い回しを避ける
+・同じ意味の表現を繰り返さない
+・Xの文字数制限を意識して簡潔にする
+・ハッシュタグは付けない
+・説明や前置きは書かず、完成した引用リプ本文だけを出力する`;
 
-        generatedPrompt.value = prompt;
-
-        statusMessage.textContent =
-          "AI用プロンプトを作成しました。";
-      });
-
-    document
-      .getElementById("copyButton")
-      .addEventListener("click", async () => {
-        const text = generatedPrompt.value.trim();
-
-        if (!text) {
-          statusMessage.textContent =
-            "先にAI用プロンプトを作成してください。";
-          return;
-        }
+        const chatWindow = window.open(
+          "https://chatgpt.com/",
+          "_blank"
+        );
 
         try {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(prompt);
 
           statusMessage.textContent =
-            "コピーしました。ChatGPTへ貼り付けてください。";
+            "コピーしました。開いたChatGPTに貼り付けてください。";
         } catch (error) {
-          generatedPrompt.select();
+          const temporaryArea = document.createElement("textarea");
+
+          temporaryArea.value = prompt;
+          document.body.appendChild(temporaryArea);
+          temporaryArea.select();
           document.execCommand("copy");
+          temporaryArea.remove();
 
           statusMessage.textContent =
-            "コピーしました。";
+            "コピーしました。開いたChatGPTに貼り付けてください。";
+        }
+
+        if (!chatWindow) {
+          statusMessage.textContent =
+            "コピーしました。ChatGPTを開いて貼り付けてください。";
         }
       });
   </script>
