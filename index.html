@@ -306,7 +306,15 @@
     <section class="card">
       <h2><span class="step">1</span>Xで引用候補を探す</h2>
 
-      <div class="guide">
+      <span class="field-label">今回使用するXアカウント</span>
+
+<select id="myAccount">
+  <option value="AI収益化研究室">AI収益化研究室</option>
+  <option value="楽天ROOM">楽天ROOM</option>
+  <option value="Facebook">Facebook</option>
+  <option value="Instagram">Instagram</option>
+</select>
+<div class="guide">
         検索条件を選び、「Xで検索」を押します。広告・募集系は自動で除外します。
       </div>
 
@@ -793,5 +801,6 @@ ${postText}
     updateQueryPreview();
     updateSourceCount();
   </script>
-</body>
+const myAccount =
+  document.getElementById("myAccount");</body>
 </html>
